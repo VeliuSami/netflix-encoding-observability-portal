@@ -1,0 +1,15 @@
+{
+  "name": "netflix-encoding-observability-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Netflix-inspired media encoding observability portal built with React, TypeScript, GraphQL, Java, and PostgreSQL.",
+  "scripts": {
+    "dev": "npm --prefix apps/portal run dev",
+    "build": "npm --prefix apps/portal run build",
+    "lint": "npm --prefix apps/portal run lint",
+    "preview": "npm --prefix apps/portal run preview"
+  },
+  "workspaces": [
+    "apps/portal"
+  ]
+}

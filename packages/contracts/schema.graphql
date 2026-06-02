@@ -1,0 +1,105 @@
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  encodingOverview: EncodingOverview!
+  workflowRuns(status: WorkflowStatus): [WorkflowRun!]!
+  experimentGuardrails: [ExperimentGuardrail!]!
+  codecLadderTelemetry(codec: Codec): [CodecLadderTelemetry!]!
+  incidents(openOnly: Boolean = true): [Incident!]!
+}
+
+type Mutation {
+  updateExperimentRamp(input: ExperimentRampInput!): ExperimentGuardrail!
+  acknowledgeIncident(id: ID!, acknowledgedBy: String!): Incident!
+}
+
+type EncodingOverview {
+  activeJobs: Int!
+  healthyStages: Int!
+  globalSlo: Float!
+  p95EncodeMinutes: Float!
+  graphqlErrorRate: Float!
+}
+
+type WorkflowRun {
+  id: ID!
+  title: String!
+  region: String!
+  stage: WorkflowStage!
+  status: WorkflowStatus!
+  codec: Codec!
+  ladder: String!
+  progress: Int!
+  throughput: String!
+  startedAt: String!
+}
+
+type ExperimentGuardrail {
+  id: ID!
+  name: String!
+  audience: String!
+  status: ExperimentStatus!
+  primaryMetric: String!
+  qualityLift: String!
+  maxRampPercent: Int!
+}
+
+type CodecLadderTelemetry {
+  codec: Codec!
+  ladder: String!
+  vmafPerBit: Float!
+  encodeCostUsd: Float!
+  rebufferRate: Float!
+  sampleCount: Int!
+}
+
+type Incident {
+  id: ID!
+  summary: String!
+  owner: String!
+  severity: Severity!
+  ageMinutes: Int!
+  acknowledgedBy: String
+}
+
+input ExperimentRampInput {
+  id: ID!
+  maxRampPercent: Int!
+  reason: String!
+}
+
+enum WorkflowStage {
+  INGEST
+  PROBE
+  ENCODE
+  QUALITY_GATE
+  PACKAGE
+  PUBLISH
+}
+
+enum WorkflowStatus {
+  HEALTHY
+  WARNING
+  CRITICAL
+}
+
+enum ExperimentStatus {
+  RAMPING
+  WATCHING
+  PAUSED
+}
+
+enum Codec {
+  H264
+  HEVC
+  AV1
+}
+
+enum Severity {
+  SEV1
+  SEV2
+  SEV3
+}

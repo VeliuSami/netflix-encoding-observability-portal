@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: encoding_observability
+      POSTGRES_USER: encoding
+      POSTGRES_PASSWORD: encoding
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./infra/postgres:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U encoding -d encoding_observability"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./services/api
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/encoding_observability
+      DATABASE_USER: encoding
+      DATABASE_PASSWORD: encoding
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:

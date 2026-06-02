@@ -1,0 +1,19 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: encoding-observability-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/encoding_observability}
+    username: ${DATABASE_USER:encoding}
+    password: ${DATABASE_PASSWORD:encoding}
+  graphql:
+    graphiql:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
